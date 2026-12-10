@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LearnwithNitin – English Tenses Mastery Academy</title>
@@ -1154,7 +1156,7 @@ function pickN(pool,n){
   const mc=pool.filter(q=>q.o), base=mc.length>=n?mc:pool;
   return shuffle(base).slice(0,n).map(q=>q.id);
 }
-function startSpecial(kind){
+function startSpecial(kind){gcEvent('tenses-academy-special-started','Tenses Academy special round started');
   let ids=[],title;
   if(kind==='place'){TENSES.forEach(t=>ids.push(...pickN(coreOf(t.k,'Beginner'),1)));title='Placement Test';}
   else if(kind==='parent'){TENSES.forEach(t=>{
@@ -1380,7 +1382,7 @@ function homeHTML(){
 function openLesson(k,next){S.seen=S.seen||{};S.seen[k]=1;save();view={n:'lesson',k,next};render();}
 
 /* ---------- quiz ---------- */
-function startLevel(id,review){
+function startLevel(id,review){gcEvent('tenses-academy-started','Tenses Academy level started');
   const l=LBY[id]; if(!l) return;
   let ids=review?review:l.qs;
   quiz={l,kind:'level',ids:shuffle(ids),i:0,correct:0,streak:0,best:0,xp:0,missed:[],marks:[],review:!!review,phase:'ask',sel:null,input:'',tiles:[],pool:[],opts:[]};
@@ -1467,7 +1469,7 @@ function next(){
   quiz.i++; prepare(); render(); window.scrollTo({top:0});
   const tb=$('#tb'); if(tb) tb.focus();
 }
-function finish(){
+function finish(){gcEvent('tenses-academy-completed','Tenses Academy round completed');
   const n=quiz.ids.length, l=quiz.l; let stars=0,pass=false;
   S.ts=S.ts||{}; quiz.ids.forEach((id,i)=>{if(quiz.marks[i]===undefined) return; const k=statKey(id); const r=S.ts[k]||(S.ts[k]={c:0,t:0}); r.t++; if(quiz.marks[i]===1) r.c++;});
   if(!quiz.review){
@@ -1613,5 +1615,7 @@ function boot(){
 }
 boot();
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
